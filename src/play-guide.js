@@ -47,7 +47,7 @@ function updateFarmGoals(){
  let panel=$('#farmGoals');
  if(!panel){$('.life-bar')?.insertAdjacentHTML('afterend','<section id="farmGoals" class="farm-goals" aria-label="지금 할 일"></section>');panel=$('#farmGoals')}
  if(!panel)return;
- const html='<div class="goals-heading"><h2>우리 목장, 다음 한 걸음</h2><span>지금 필요한 일을 골라 보세요.</span></div><div class="goals-grid">'+farmGoals().map(g=>`<article><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><button data-goal="${g.id}" onclick="runFarmGoal('${g.id}')">${g.button}</button></article>`).join('')+'</div>';
+ const html='<div class="goals-heading"><h2>오늘의 목장 일지</h2><span>지금 할 수 있는 일</span></div><div class="goals-grid">'+farmGoals().map(g=>`<article><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p><button data-goal="${g.id}" onclick="runFarmGoal('${g.id}')">${g.button}</button></article>`).join('')+'</div>';
  if(panel.innerHTML===html)return;
  const focus=panel.contains(document.activeElement)?document.activeElement.dataset.goal:null;
  panel.innerHTML=html;

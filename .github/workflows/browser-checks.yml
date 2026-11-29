@@ -17,3 +17,12 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+
+      - name: Collect synthetic farm screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: farm-ui-test-screenshots
+          path: docs/preview-game-ui-*.png
+          if-no-files-found: ignore
+          retention-days: 7
