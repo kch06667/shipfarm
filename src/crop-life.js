@@ -27,7 +27,7 @@ function clearSpoiledPlot(i){
  decayCrops();const p=state.plots[i];if(cropPhase(p)!=='spoiled')return;
  if(!spendLabor())return;state.plots[i]=null;state.stats.clear=(state.stats.clear??0)+1;
  if(tutStep()===5&&i===(state.tutorial.plot??0))state.tutorial.step=4;
- render();toast('썩은 작물의 쭉정이를 치웠어요. 먹이는 얻지 못했지만, 다시 심을 수 있어요.');
+ render();plotFeedback(i,'clear');toast('썩은 작물의 쭉정이를 치웠어요. 먹이는 얻지 못했지만, 다시 심을 수 있어요.');
 }
 function clearAllSpoiled(){
  if(tutStep()<8)return;
